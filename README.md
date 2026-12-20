@@ -6,7 +6,7 @@ PCで流れている音を拾い、ビート・ドロップ・音量・ジャン
 
 ## Windows版（本命）
 
-`ProjectorLaser.exe` をダブルクリックするだけです。
+`ProjectClub.exe` をダブルクリックするだけです。
 WASAPIループバックでPCの再生音を自動で拾い（共有ダイアログなし）、
 プロジェクター側の画面にボーダーレス全画面表示されます。
 操作GUIは手元のモニターに常駐します。
@@ -17,15 +17,13 @@ WASAPIループバックでPCの再生音を自動で拾い（共有ダイアロ
 - 未署名exeのため、初回起動時にSmartScreen警告が出る場合があります。
   その場合は「詳細情報」→「実行」を選んでください。
 
-exeはこのリポジトリ直下の `ProjectorLaser.exe` と、
-[Releases](../../releases) からダウンロードできます。
-GitHub Actionsでの自動ビルドは未設置です
-（任意手順の雛形は `docs/build-workflow.yml.txt`）。
+exeはGitHub Actionsが `src/main.cpp` からビルドしてこのリポジトリへ
+コミットします（`.github/workflows/build.yml`）。
 
 ## ウェブ版
 
-`web/index.html` をブラウザで開くだけで動きます（three.js / Meyda同梱、外部依存なし）。
-公開版: https://projectclub.max7.work
+`web/index.html` をブラウザで開くだけで動きます（外部依存なし）。
+GitHub Pagesでもそのまま公開できる静的構成です。
 
 - 入力: デモ信号 / マイク / 画面共有のシステム音声 / 音楽ファイル
 - 画面音声はChrome/Edge推奨。共有ダイアログで「音声を共有」に
@@ -74,7 +72,7 @@ GUIを閉じても終了しません。再表示は上記キーのほか、演�
 - `src/main.cpp` — Windowsネイティブ版（C++17 / Win32 / Direct3D 11 / HLSL / WASAPI）
 - `src/build.bat` / `src/build.sh` — ビルドスクリプト
 - `src/simulate.py` — 検知・パターン・無音ゲートのシミュレーション検証
-- `web/` — ウェブ版（three.js / WebGL2 + Meyda、`web/app.js` に全バンドル済み）
+- `web/index.html` — ウェブ版（Canvas2D + WebAudio、単一ファイル）
 
 ## 注意
 
