@@ -1,4 +1,4 @@
-// ProjectorLaser - Windows native audio-reactive laser show
+// ProjectClub - Windows native audio-reactive laser show
 // C++17 / Win32 / Direct3D11 / HLSL / WASAPI loopback
 // Double-click the exe: it captures the default playback device (no dialog)
 // and goes borderless-fullscreen on the non-primary display (the projector).
@@ -63,8 +63,8 @@ static void initLogPath() {
     GetModuleFileNameA(nullptr, path, MAX_PATH);
     std::string p = path;
     size_t pos = p.find_last_of("\\/");
-    g_logPath = (pos == std::string::npos ? std::string("projector-laser.log")
-                                         : p.substr(0, pos + 1) + "projector-laser.log");
+    g_logPath = (pos == std::string::npos ? std::string("projectclub.log")
+                                         : p.substr(0, pos + 1) + "projectclub.log");
     // cap log growth across long runs: start fresh past ~1 MB
     FILE* f = fopen(g_logPath.c_str(), "rb");
     if (f) {
