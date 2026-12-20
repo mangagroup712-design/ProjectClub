@@ -1,0 +1,20 @@
+{
+  "name": "projectclub-web",
+  "version": "1.0.0",
+  "description": "Windows\u30cd\u30a4\u30c6\u30a3\u30d6\u7248\u30d7\u30ed\u30b8\u30a7\u30af\u30bf\u30fc\u30ec\u30fc\u30b6\u30fc\u6f14\u51fa\u306e\u30a6\u30a7\u30d6\u7248\u3002`index.html` \u5358\u4e00\u30d5\u30a1\u30a4\u30eb\u3001\u5916\u90e8\u4f9d\u5b58\u306a\u3057\u3002 GitHub Pages\u7b49\u306e\u9759\u7684\u30db\u30b9\u30c6\u30a3\u30f3\u30b0\u306b\u305d\u306e\u307e\u307e\u7f6e\u3051\u308b\u3002\u30ed\u30fc\u30ab\u30eb\u3067\u306f\u30d5\u30a1\u30a4\u30eb\u3092\u30d6\u30e9\u30a6\u30b6\u3067\u958b\u304f\u3060\u3051\u3067\u3082\u52d5\u304f \uff08\u30de\u30a4\u30af\uff0f\u753b\u9762\u97f3\u58f0\u306f\u30d6\u30e9\u30a6\u30b6\u306e\u8a31\u53ef\u30c0\u30a4\u30a2\u30ed\u30b0\u304c\u51fa\u308b\u3002https \u307e\u305f\u306f localhost / file \u3067\u53ef\uff09\u3002",
+  "main": "index.js",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=app.js --legal-comments=linked"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "meyda": "^5.6.3",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "private": true
+}
