@@ -356,7 +356,7 @@ static void refreshCursor() {
 static void updateTitle() {
     if (!g_hwnd) return;
     char buf[160];
-    snprintf(buf, sizeof(buf), "ProjectorLaser - %s - palette %d%s",
+    snprintf(buf, sizeof(buf), "ProjectClub - %s - palette %d%s",
              viewModeName(g_viewMode), g_an.palette + 1,
              g_an.autoPalette ? " (AUTO)" : "");
     SetWindowTextA(g_hwnd, buf);
@@ -394,7 +394,7 @@ static void ensureOutputs() {
         for (auto& o : g_outputs) if (!o.isMain && o.monIdx == sel[k]) have = true;
         if (have) continue;
         RECT& r = g_monitors[sel[k]].rc;
-        HWND hwnd = CreateWindowExA(0, "ProjectorLaserWnd", "ProjectorLaser",
+        HWND hwnd = CreateWindowExA(0, "ProjectorLaserWnd", "ProjectClub",
                                     WS_POPUP, r.left, r.top,
                                     r.right - r.left, r.bottom - r.top,
                                     nullptr, nullptr, g_hInst, nullptr);
@@ -626,7 +626,7 @@ static void addTrayIcon() {
     g_nid.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP;
     g_nid.uCallbackMessage = WM_TRAYICON;
     g_nid.hIcon = LoadIcon(nullptr, IDI_APPLICATION);
-    wcsncpy(g_nid.szTip, L"ProjectorLaser（クリックで操作GUI）",
+    wcsncpy(g_nid.szTip, L"ProjectClub（クリックで操作GUI）",
             sizeof(g_nid.szTip) / sizeof(wchar_t) - 1);
     g_trayAdded = Shell_NotifyIconW(NIM_ADD, &g_nid) != FALSE;
     if (g_trayAdded) {
@@ -1037,7 +1037,7 @@ static void createGui(HINSTANCE hInst) {
     for (auto& m : g_monitors) if (m.primary) pr = m.rc;
     const int W = 340, H = 768;
     g_gui = CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW, wc.lpszClassName,
-                            L"ProjectorLaser 操作",
+                            L"ProjectClub 操作",
                             WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
                             pr.left + 24, pr.top + 24, W, H,
                             nullptr, nullptr, hInst, nullptr);
@@ -1242,7 +1242,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int) {
     srand((unsigned)GetTickCount());
     SetProcessDPIAware();
     SetThreadExecutionState(ES_CONTINUOUS | ES_DISPLAY_REQUIRED | ES_SYSTEM_REQUIRED);
-    logf_("ProjectorLaser starting (laser/flash/image modes, multi-display)");
+    logf_("ProjectClub starting (laser/flash/image modes, multi-display)");
 
     refreshMonitors();
     g_monitorIdx = pickProjectorMonitor();
@@ -1261,7 +1261,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int) {
     wc.hCursor = LoadCursor(nullptr, IDC_ARROW);
     RegisterClassA(&wc);
     RECT& mr = g_monitors[g_monitorIdx].rc;
-    g_hwnd = CreateWindowExA(0, wc.lpszClassName, "ProjectorLaser",
+    g_hwnd = CreateWindowExA(0, wc.lpszClassName, "ProjectClub",
                              WS_POPUP | WS_VISIBLE,
                              mr.left, mr.top, mr.right - mr.left, mr.bottom - mr.top,
                              nullptr, nullptr, hInst, nullptr);
@@ -1277,8 +1277,8 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int) {
     updateTitle();
 
     if (!initD3D(g_hwnd, mr.right - mr.left, mr.bottom - mr.top)) {
-        MessageBoxA(g_hwnd, "Direct3D 11 initialization failed.\nSee projector-laser.log next to the exe.",
-                    "ProjectorLaser", MB_OK | MB_ICONERROR);
+        MessageBoxA(g_hwnd, "Direct3D 11 initialization failed.\nSee projectclub.log next to the exe.",
+                    "ProjectClub", MB_OK | MB_ICONERROR);
         return 1;
     }
     createGui(hInst);
@@ -1513,6 +1513,6 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int) {
     removeTrayIcon();
     SetCursor(arrowCursor());
     SetThreadExecutionState(ES_CONTINUOUS);
-    logf_("ProjectorLaser exiting");
+    logf_("ProjectClub exiting");
     return 0;
 }
