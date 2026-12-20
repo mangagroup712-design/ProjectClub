@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProjectorLaser Web</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #000;
+    font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, sans-serif; }
+  #stage { position: fixed; inset: 0; }
+  #stage.hidecursor, #stage.hidecursor canvas { cursor: none; }
+  canvas { display: block; width: 100%; height: 100%; }
+
+  #gui { position: fixed; top: 14px; left: 14px; width: 252px; z-index: 10;
+    background: rgba(10,12,16,.82); border: 1px solid rgba(255,255,255,.16);
+    border-radius: 12px; padding: 14px 14px 10px; color: #e8ecf2;
+    backdrop-filter: blur(10px); transition: opacity .35s; user-select: none; }
+  #gui.hidden { opacity: 0; pointer-events: none; }
+  #gui h1 { font-size: 15px; letter-spacing: .14em; font-weight: 700; }
+  #gui h1 span { color: #19f06a; }
+  #status { font-size: 11px; color: #9fb0c3; margin: 4px 0 10px; min-height: 14px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row { display: flex; align-items: center; gap: 8px; margin: 7px 0; font-size: 12px; }
+  .row label { width: 62px; flex: none; color: #b9c6d6; }
+  .row select { flex: 1; min-width: 0; background: #171c24; color: #e8ecf2;
+    border: 1px solid rgba(255,255,255,.2); border-radius: 6px; padding: 5px 6px; font-size: 12px; }
+  .row input[type=range] { flex: 1; min-width: 0; accent-color: #19f06a; }
+  .row .val { width: 34px; flex: none; text-align: right; color: #9fb0c3;
+    font-variant-numeric: tabular-nums; }
+  .btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+  button { background: #1c232e; color: #e8ecf2; border: 1px solid rgba(255,255,255,.22);
+    border-radius: 7px; padding: 6px 10px; font-size: 12px; cursor: pointer; }
+  button:hover { background: #27303d; }
+  button.active { background: #0d5c2c; border-color: #19f06a; }
+  button.primary { background: #0d5c2c; border-color: #19f06a; font-weight: 700; }
+  .row label.chk { width: auto; }
+  .chk { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #b9c6d6; }
+  .chk input { accent-color: #19f06a; }
+  #levelWrap { height: 6px; background: #171c24; border-radius: 3px; overflow: hidden; margin-top: 8px; }
+  #levelBar { height: 100%; width: 0%; background: linear-gradient(90deg,#00ff00,#aaff00 45%,#ffff00 62%,#ff8000 78%,#ff0000); }
+  #keys { font-size: 10.5px; line-height: 1.7; color: #7e8fa3; margin-top: 9px;
+    border-top: 1px solid rgba(255,255,255,.1); padding-top: 8px; }
+  #warn { font-size: 10.5px; color: #d8b25c; margin-top: 6px; line-height: 1.5; }
+
+  #start { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 18px; text-align: center;
+    background: radial-gradient(ellipse at 50% 42%, rgba(0,40,18,.35), rgba(0,0,0,.72) 70%);
+    color: #eef3f9; padding: 24px; transition: opacity .5s; }
+  #start.gone { opacity: 0; pointer-events: none; }
+  #start h1 { font-size: clamp(30px, 6vw, 58px); letter-spacing: .18em; font-weight: 800;
+    text-shadow: 0 0 24px rgba(25,240,106,.65), 0 0 60px rgba(0,200,255,.4); }
+  #start h1 span { color: #19f06a; }
+  #start p { font-size: 14px; color: #b9c6d6; max-width: 560px; line-height: 1.8; }
+  #start .btns { justify-content: center; }
+  #start button { font-size: 15px; padding: 12px 22px; border-radius: 10px; }
+  #start .small { font-size: 11.5px; color: #7e8fa3; }
+  body.notrans *, body.notrans { transition: none !important; }
+  @media (max-width: 560px) { #gui { width: calc(100vw - 28px); } }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="cv"></canvas></div>
+
+<div id="start">
+  <h1>PROJECTOR<span>LASER</span></h1>
+  <p>音に反応するレーザー演出。プロジェクターや大画面に全画面表示して使う。<br>
+     入力を選んで開始。デモは内蔵シンセ（ドロップ付き）で音が出る。</p>
+  <div class="btns">
+    <button id="startDemo" class="primary">▶ デモで開始</button>
+    <button id="startMic">🎤 マイク</button>
+    <button id="startScreen">🖥 画面の音声</button>
+    <button id="startFile">🎵 音楽ファイル</button>
+  </div>
+  <p class="small">画面の音声は共有ダイアログで「音声を共有」にチェックが必要（Chrome推奨）。<br>
+     ⚠ 強い点滅を含む。光過敏の人は注意。音量は控えめから。</p>
+</div>
+
+<div id="gui" class="hidden">
+  <h1>PROJECTOR<span>LASER</span> WEB</h1>
+  <div id="status">待機中</div>
+  <div class="row"><label>入力</label>
+    <select id="inSel">
+      <option value="demo">デモ（内蔵シンセ）</option>
+      <option value="mic">マイク</option>
+      <option value="screen">画面の音声</option>
+      <option value="file">音楽ファイル</option>
+    </select></div>
+  <div class="row"><label>モード</label><select id="modeSel"></select></div>
+  <div class="row"><label>パレット</label><select id="palSel"></select></div>
+  <div class="row"><label>バー色</label><select id="barSel"></select></div>
+  <div class="row"><label>眩しさ</label>
+    <input id="bright" type="range" min="0.4" max="2.6" step="0.01"><span class="val" id="brightV"></span></div>
+  <div class="row"><label>激しさ</label>
+    <input id="aggro" type="range" min="0.3" max="2.2" step="0.01"><span class="val" id="aggroV"></span></div>
+  <div class="row"><label>感度</label>
+    <input id="sens" type="range" min="0.25" max="4" step="0.01"><span class="val" id="sensV"></span></div>
+  <div class="row"><label>デモ音量</label>
+    <input id="vol" type="range" min="0" max="1" step="0.01" value="0.7"><span class="val" id="volV"></span></div>
+  <div class="btns">
+    <button id="btnFull">⛶ 全画面 (F)</button>
+    <button id="btnDrop">💥 ドロップ (Space)</button>
+    <button id="btnPat">パターン次へ (N)</button>
+    <button id="btnBlack">暗転 (B)</button>
+    <button id="btnClub">CLUBプリセット (L)</button>
+  </div>
+  <div class="row" style="gap:16px">
+    <label class="chk"><input type="checkbox" id="autoPat" checked>パターン自動切替</label>
+    <label class="chk"><input type="checkbox" id="autoPal" checked>パレット自動</label>
+  </div>
+  <div id="levelWrap"><div id="levelBar"></div></div>
+  <div id="keys">
+    V / Tab: モード切替（Shiftで逆）　C: パレット　0-5: パレット指定<br>
+    Space: ドロップ　N: パターン　T: バー色　F: 全画面　G: GUI<br>
+    B: 暗転　L: CLUB　+/-: 感度　ダブルクリック: GUI表示
+  </div>
+  <div id="warn">⚠ 強い点滅・高輝度を含む演出。光過敏の人・体調の悪い人は見ないこと。</div>
+</div>
+<div id="dbg" style="display:none;position:fixed;left:8px;bottom:8px;z-index:30;color:#0f0;font:12px monospace;background:rgba(0,0,0,.6);padding:6px;white-space:pre"></div>
+<input type="file" id="fileIn" accept="audio/*" style="display:none">
+<audio id="audioEl" loop style="display:none"></audio>
+
+<script src="app.js"></script>
+</body>
+</html>
