@@ -17,8 +17,9 @@ WASAPIループバックでPCの再生音を自動で拾い（共有ダイアロ
 - 未署名exeのため、初回起動時にSmartScreen警告が出る場合があります。
   その場合は「詳細情報」→「実行」を選んでください。
 
-exeはGitHub Actionsが `src/main.cpp` からビルドしてこのリポジトリへ
-コミットします（`.github/workflows/build.yml`）。
+exeはリポジトリ直下とReleasesからダウンロードできます。
+GitHub Actionsによる自動ビルドは未設置です
+（雛形は `docs/build-workflow.yml.txt`）。
 
 ## ウェブ版
 
@@ -72,7 +73,8 @@ GUIを閉じても終了しません。再表示は上記キーのほか、演�
 - `src/main.cpp` — Windowsネイティブ版（C++17 / Win32 / Direct3D 11 / HLSL / WASAPI）
 - `src/build.bat` / `src/build.sh` — ビルドスクリプト
 - `src/simulate.py` — 検知・パターン・無音ゲートのシミュレーション検証
-- `web/index.html` — ウェブ版（Canvas2D + WebAudio、単一ファイル）
+- `web/index.html` / `web/app.js` — ウェブ版（three.js / WebGL2 + Meyda、
+  `web/app.js` に全バンドル済み）。公開版は https://projectclub.max7.work
 
 ## 注意
 
