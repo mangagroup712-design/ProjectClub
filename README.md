@@ -34,7 +34,9 @@ GitHub Actionsによる自動ビルドは未設置です
 LASER / 縦バー / LASER+バー / FLASH / WAVE RIBBON / TERRAIN /
 WIREFRAME WAVE / ORB の全8種。`V`キー・GUI・右クリックで切替。
 
-- LASER: 48本のビーム、全65パターン。放射収束はビルドアップ専用。
+- LASER: 48本のビーム、全71パターン（幾何学6型 GEO POLYGON / GEO STAR /
+  GEO CONCENTRIC / GEO HONEYCOMB / GEO TORUS KNOT / GEO LISSAJOUS 含む）。
+  放射収束はビルドアップ専用。
   ビーム根元のグローはなし（安っぽくなるため）。
 - 縦バー: 緑→ライム→黄→橙→赤、彩度100の滑らかなグラデーション。
 - ORB: NCS風の円形ビジュアライザー。正円、右寄り、音量で膨張、

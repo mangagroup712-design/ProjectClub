@@ -25,18 +25,19 @@ const PALETTES=[
 ];
 const MODES=['LASER','BARS','LASER+BARS','FLASH','WAVE RIBBON','TERRAIN','WIREFRAME WAVE','ORB'];
 const BARCOLS=['PALETTE','GREEN-YELLOW-RED','GREEN','CYAN','MAGENTA','WHITE','ORANGE','BLUE-PURPLE'];
-const PATTERNS=["FAN SWEEP","CROSS","CONVERGE","SHEET SCAN","CONE RING","WAVE","BUILD BURST","COUNTER FAN","OPEN/CLOSE FAN","ALTERNATE FAN","SAWTOOTH WALL","VERTICAL SHEET","CURTAIN","PINGPONG CHASE","PYRAMID","GRID","SEARCHLIGHT","X-CROSS","HORIZON SHEETS","COLUMN WALL","PARALLEL WALL","SIDE OPPOSE","HEAD-ON FANS","STAIRCASE","BEAT BLINK","ZIPPER TEETH","DOMINO FALL","DIAGONAL RAIN","BOUNCE ARC","SPLIT OPEN","ROTOR CROSS","DOUBLE FAN","FAN TRIDENT","FAN QUAD SNAP","FAN TOP DIVE","FAN MIRROR WAR","FAN SIDE CLAW","FAN COUNTER HELIX","CROSSFIRE LOW","CROSSFIRE HIGH","CROSS STEP","X SLASH LEFT","X SLASH RIGHT","WALL TILT HARD","WALL COLUMNS FAST","WALL HORIZON DROP","WALL VERTICAL RAIN","WALL PULSE GATE","CHASE L2R HARD","CHASE R2L HARD","CHASE CENTER OUT","CHASE EDGES IN","CHASE BOUNCE DROP","SCISSORS PAIRS","CROWN SPIKES","WATERFALL CASCADE","HOURGLASS WAIST","BOWTIE SIDES","ZIGZAG FENCE","ARCH BRIDGE","COMET TAILS","EQ PULSE COLUMNS","SPLIT V DROP","SPLIT INVERTED V","CROSSHATCH WEAVE"];
-const FAMILY=[0,1,2,3,4,5,6,0,0,9,5,3,3,10,7,7,8,1,3,8,8,9,9,11,11,7,11,13,10,14,15,0,0,0,0,0,0,1,1,1,1,1,8,8,8,8,8,10,10,10,10,10,1,0,8,1,9,11,7,13,8,14,14,7];
-const SECTIONS=[42,112,8,7,114,43,8,114,114,42,114,15,7,26,26,7,82,112,7,26,114,58,26,58,114,112,114,47,112,90,114,58,112,80,112,48,80,112,80,112,48,80,80,112,80,48,112,80,80,80,112,112,80,80,112,48,112,80,112,50,112,82,80,112,112];
-const MAXLIT=[.42,.40,.42,.22,.34,.38,.44,.36,.44,.44,.46,.34,.46,.42,.46,.36,.16,.40,.14,.48,.44,.40,.46,.46,.44,.48,.46,.42,.42,.48,.40,.50,.52,.50,.48,.56,.44,.54,.48,.48,.44,.42,.42,.56,.54,.40,.50,.52,.38,.38,.44,.44,.46,.50,.48,.46,.42,.30,.50,.46,.40,.50,.50,.50,.48];
+const PATTERNS=["FAN SWEEP","CROSS","CONVERGE","SHEET SCAN","CONE RING","WAVE","BUILD BURST","COUNTER FAN","OPEN/CLOSE FAN","ALTERNATE FAN","SAWTOOTH WALL","VERTICAL SHEET","CURTAIN","PINGPONG CHASE","PYRAMID","GRID","SEARCHLIGHT","X-CROSS","HORIZON SHEETS","COLUMN WALL","PARALLEL WALL","SIDE OPPOSE","HEAD-ON FANS","STAIRCASE","BEAT BLINK","ZIPPER TEETH","DOMINO FALL","DIAGONAL RAIN","BOUNCE ARC","SPLIT OPEN","ROTOR CROSS","DOUBLE FAN","FAN TRIDENT","FAN QUAD SNAP","FAN TOP DIVE","FAN MIRROR WAR","FAN SIDE CLAW","FAN COUNTER HELIX","CROSSFIRE LOW","CROSSFIRE HIGH","CROSS STEP","X SLASH LEFT","X SLASH RIGHT","WALL TILT HARD","WALL COLUMNS FAST","WALL HORIZON DROP","WALL VERTICAL RAIN","WALL PULSE GATE","CHASE L2R HARD","CHASE R2L HARD","CHASE CENTER OUT","CHASE EDGES IN","CHASE BOUNCE DROP","SCISSORS PAIRS","CROWN SPIKES","WATERFALL CASCADE","HOURGLASS WAIST","BOWTIE SIDES","ZIGZAG FENCE","ARCH BRIDGE","COMET TAILS","EQ PULSE COLUMNS","SPLIT V DROP","SPLIT INVERTED V","CROSSHATCH WEAVE","GEO POLYGON","GEO STAR","GEO CONCENTRIC","GEO HONEYCOMB","GEO TORUS KNOT","GEO LISSAJOUS"];
+const FAMILY=[0,1,2,3,4,5,6,0,0,9,5,3,3,10,7,7,8,1,3,8,8,9,9,11,11,7,11,13,10,14,15,0,0,0,0,0,0,0,1,1,1,1,1,8,8,8,8,8,10,10,10,10,10,1,0,8,1,9,11,7,13,8,14,14,7,16,16,16,16,16,16];
+const SECTIONS=[42,112,8,7,114,43,8,114,114,42,114,15,7,26,26,7,82,112,7,26,114,58,26,58,114,112,114,47,112,90,114,58,112,80,112,48,80,112,80,112,48,80,80,112,80,48,112,80,80,80,112,112,80,80,112,48,112,80,112,50,112,82,80,112,112,123,122,127,127,126,127];
+const MAXLIT=[.42,.40,.42,.22,.34,.38,.44,.36,.44,.44,.46,.34,.46,.42,.46,.36,.16,.40,.14,.48,.44,.40,.46,.46,.44,.48,.46,.42,.42,.48,.40,.50,.52,.50,.48,.56,.44,.54,.48,.48,.44,.42,.42,.56,.54,.40,.50,.52,.38,.38,.44,.44,.46,.50,.48,.46,.42,.30,.50,.46,.40,.50,.50,.50,.48,.95,.95,.95,.95,.95,.95];
 const GENRES=['BIGROOM','TECHNO','HARDSTYLE','GABBER','HOUSE','TECH HOUSE','PROGRESSIVE','TRANCE','FUTURE BASS','FUTURE BOUNCE','RAW','UPTEMPO','LOWTEMPO','HARD TECHNO','INDUSTRIAL','PSY','DUBSTEP','DNB','FRENCHCORE'];
 
 const S={mode:0,pal:0,barCol:1,bright:1.55,aggro:1.35,sens:1,vol:.7,autoPat:true,autoPal:true,
  black:false,pattern:12,started:false,input:'demo',fps:0,renderScale:1};
 if(params.has('mode'))S.mode=clamp(+params.get('mode')||0,0,7);
-if(params.has('pattern'))S.pattern=clamp(+params.get('pattern')||0,0,64);
+if(params.has('pattern'))S.pattern=clamp(+params.get('pattern')||0,0,70);
 if(params.has('pal'))S.pal=clamp(+params.get('pal')||0,0,5);
 if(params.has('scale'))S.renderScale=clamp(+params.get('scale')||1,0.4,1);
+if(params.get('auto')==='0')S.autoPat=false;
 
 // ---------- audio analysis ----------
 const A={rms:0,loud:0,bass:0,sub:0,kickBand:0,mid:0,high:0,air:0,centroid:0,flux:0,
@@ -229,8 +230,8 @@ function onBar(){ beatsSincePat+=4; const period=A.section==='DROP'?2:4;
 function switchPattern(manual){ beatsSincePat=0;
  // weighted lottery: recency-decayed avoidance (last 12), family avoidance,
  // section fit is a hard filter, DROP favours the 32-64 drop variants.
- const weights=new Float64Array(65);let total=0;
- for(let p=0;p<65;p++){ if(!(SECTIONS[p]&(1<<A.secIdx)))continue;
+ const weights=new Float64Array(71);let total=0;
+ for(let p=0;p<71;p++){ if(!(SECTIONS[p]&(1<<A.secIdx)))continue;
    let w=1;
    const hi=patHist.lastIndexOf(p);
    if(hi>=0){const d=patHist.length-1-hi; // 0 = most recent
@@ -239,13 +240,14 @@ function switchPattern(manual){ beatsSincePat=0;
    if(patHist.length&&FAMILY[patHist[patHist.length-1]]===FAMILY[p])w*=0.35;
    if(patHist.length>1&&FAMILY[patHist[patHist.length-2]]===FAMILY[p])w*=0.7;
    if(A.section==='DROP'&&p>=32)w*=1.8;
+   if(p>=65)w*=A.section==='DROP'?1.35:1.15; // geometric figures
    if(A.section==='BUILD'&&(FAMILY[p]===0||FAMILY[p]===10))w*=1.3;
    if(A.section==='BREAK')w*=1.25-MAXLIT[p];
    w*=0.7+MAXLIT[p]*A.intensity;
    weights[p]=w;total+=w; }
  let best=S.pattern;
  if(total>0){let r=Math.random()*total;
-   for(let p=0;p<65;p++){r-=weights[p];if(r<=0&&weights[p]>0){best=p;break;}}}
+   for(let p=0;p<71;p++){r-=weights[p];if(r<=0&&weights[p]>0){best=p;break;}}}
  S.pattern=best; patHist.push(best); if(patHist.length>16)patHist.shift(); }
 
 // ---------- renderer: three.js WebGL2 + HDR UnrealBloom ----------
@@ -312,42 +314,43 @@ function instanced(count,vert,frag){ const g=new THREE.InstancedBufferGeometry()
   blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false});
  const mesh=new THREE.Mesh(g,m); mesh.frustumCulled=false; scene.add(mesh); return mesh; }
 const BEAM_VERT=`attribute vec2 aOrigin;attribute float aAngle;attribute float aLen;
-attribute float aWidth;attribute float aTint;attribute float aInten;
+attribute float aWidth;attribute float aTint;attribute float aInten;attribute float aSeg;
 uniform vec3 uDom;uniform vec3 uAcc;uniform float uTaper;
-varying vec2 vUv;varying vec3 vCol;varying float vI;
-void main(){vUv=uv;vCol=aTint<0.5?uDom:(aTint<1.5?uAcc:vec3(1.0));vI=aInten;
+varying vec2 vUv;varying vec3 vCol;varying float vI;varying float vSeg;
+void main(){vUv=uv;vCol=aTint<0.5?uDom:(aTint<1.5?uAcc:vec3(1.0));vI=aInten;vSeg=aSeg;
  vec2 dir=vec2(cos(aAngle),sin(aAngle)); vec2 nor=vec2(-dir.y,dir.x);
- float taper=1.0-uTaper*pow(uv.x,1.35); // tip narrows to (1-uTaper) of root width
+ float taper=aSeg>0.5?1.0:1.0-uTaper*pow(uv.x,1.35); // geo segments: no taper
  vec2 p=aOrigin+dir*(uv.x*aLen)+nor*((uv.y-0.5)*aWidth*taper);
  gl_Position=projectionMatrix*modelViewMatrix*vec4(p,0.,1.);}`;
-const BEAM_FRAG=`precision highp float;varying vec2 vUv;varying vec3 vCol;varying float vI;
+const BEAM_FRAG=`precision highp float;varying vec2 vUv;varying vec3 vCol;varying float vI;varying float vSeg;
 void main(){float d=abs(vUv.y-0.5)*2.0;
  float core=exp(-d*d*30.0),mid=exp(-d*d*6.0),halo=exp(-d*d*1.6);
- float fade=(1.0-vUv.x*0.55)*smoothstep(0.0,0.03,vUv.x)*(1.0-smoothstep(0.85,1.0,vUv.x)*0.85);
+ float fade=vSeg>0.5?smoothstep(0.0,0.012,vUv.x)*(1.0-smoothstep(0.985,1.0,vUv.x)*0.25)
+   :(1.0-vUv.x*0.55)*smoothstep(0.0,0.03,vUv.x)*(1.0-smoothstep(0.85,1.0,vUv.x)*0.85);
  vec3 col=vCol*(mid*1.15+halo*0.45)+mix(vCol,vec3(1.0),0.03)*core*1.3;
  float lum=dot(col,vec3(0.299,0.587,0.114));col=mix(vec3(lum),col,1.9);
  gl_FragColor=vec4(max(col,0.0)*fade*vI,1.0);}`;
 const NBEAM=48;
 const beams=instanced(NBEAM,BEAM_VERT,BEAM_FRAG);
 const bOrigin=new Float32Array(NBEAM*2),bAngle=new Float32Array(NBEAM),bLen=new Float32Array(NBEAM),
- bWidth=new Float32Array(NBEAM),bColor=new Float32Array(NBEAM*3),bInten=new Float32Array(NBEAM);
+ bWidth=new Float32Array(NBEAM),bColor=new Float32Array(NBEAM*3),bInten=new Float32Array(NBEAM),bSeg=new Float32Array(NBEAM);
 function addAttr(mesh,name,arr,size){ const a=new THREE.InstancedBufferAttribute(arr,size);
  a.setUsage(THREE.DynamicDrawUsage); mesh.geometry.setAttribute(name,a); return a; }
 const bAttrs={o:addAttr(beams,'aOrigin',bOrigin,2),a:addAttr(beams,'aAngle',bAngle,1),
  l:addAttr(beams,'aLen',bLen,1),w:addAttr(beams,'aWidth',bWidth,1),
- c:addAttr(beams,'aTint',bColor,1),i:addAttr(beams,'aInten',bInten,1)};
+ c:addAttr(beams,'aTint',bColor,1),i:addAttr(beams,'aInten',bInten,1),s:addAttr(beams,'aSeg',bSeg,1)};
 beams.material.uniforms={uDom:{value:new THREE.Vector3()},uAcc:{value:new THREE.Vector3()},uTaper:{value:0.72}};
-const sheets=instanced(6,BEAM_VERT,`precision highp float;varying vec2 vUv;varying vec3 vCol;varying float vI;
+const sheets=instanced(6,BEAM_VERT,`precision highp float;varying vec2 vUv;varying vec3 vCol;varying float vI;varying float vSeg;
 void main(){float d=abs(vUv.y-0.5)*2.0;float body=pow(max(0.0,1.0-d),1.6);
  float edge=exp(-pow((d-0.92)*6.0,2.0));
  float fade=(1.0-vUv.x*0.35)*smoothstep(0.0,0.05,vUv.x);
  gl_FragColor=vec4(vCol*(body*0.30+edge*0.8)*fade*vI,1.0);}`);
 sheets.material.uniforms={uDom:{value:new THREE.Vector3()},uAcc:{value:new THREE.Vector3()},uTaper:{value:0.35}};
 const sOrigin=new Float32Array(12),sAngle=new Float32Array(6),sLen=new Float32Array(6),
- sWidth=new Float32Array(6),sColor=new Float32Array(18),sInten=new Float32Array(6);
+ sWidth=new Float32Array(6),sColor=new Float32Array(18),sInten=new Float32Array(6),sSeg=new Float32Array(6);
 const sAttrs={o:addAttr(sheets,'aOrigin',sOrigin,2),a:addAttr(sheets,'aAngle',sAngle,1),
  l:addAttr(sheets,'aLen',sLen,1),w:addAttr(sheets,'aWidth',sWidth,1),
- c:addAttr(sheets,'aTint',sColor,1),i:addAttr(sheets,'aInten',sInten,1)};
+ c:addAttr(sheets,'aTint',sColor,1),i:addAttr(sheets,'aInten',sInten,1),s:addAttr(sheets,'aSeg',sSeg,1)};
 
 // bars
 const NB=128;
@@ -476,7 +479,7 @@ function makeLines(maxSegs){ const g=new THREE.BufferGeometry();
 const terrain=makeLines(46*160+45*160), wire=makeLines(42*280);
 const terrHist=Array.from({length:46},(_,r)=>Float32Array.from({length:160},(_,c)=>Math.max(0,0.55*Math.sin(c*0.09+r*0.4))*Math.exp(-c/90)+0.12*Math.exp(-c/40)));let terrHead=0,terrTick=0;
 
-// ---------- 65-pattern beam engine (port of native computeTargets) ----------
+// ---------- 71-pattern beam engine (port of native computeTargets) ----------
 const beamState=Array.from({length:NBEAM},()=>({ox:0,oy:-1.02,ang:Math.PI/2,len:2.9,inten:0}));
 function aim(ox,oy,tx,ty){return Math.atan2(ty-oy,(tx-ox)*aspect);}
 function computeBeams(dt,now){ const pat=S.pattern,ph=A.vPhase,kick=A.kickPulse,inten=A.intensity;
@@ -492,6 +495,13 @@ function computeBeams(dt,now){ const pat=S.pattern,ph=A.vPhase,kick=A.kickPulse,
   let T={ox:group===2?side*aspect*0.98:fx*aspect,oy:group===0?-1.02:group===1?1.02:fy,
     ang:group===0?Math.PI/2:group===1?-Math.PI/2:(side<0?0:Math.PI),len:2.7*0.92,lit:1,amp:1};
   const chase=0.5+0.5*Math.sin(ph*2-(fx+fy)*2.2);
+  // v22 geometric figures (65-70): beams become exact segments.
+  // Camera space is x in [-aspect,aspect], y in [-1,1], so height
+  // units map 1:1 and polygons stay regular.
+  const beatFloat=A.beatIdx+A.beat, barIdx=(A.beatIdx/4)|0;
+  const seg=(x0,y0,x1,y1)=>{T.ox=x0;T.oy=y0+0.02;
+    T.ang=Math.atan2(y1-y0,x1-x0);T.len=Math.hypot(x1-x0,y1-y0);T.lit=1;};
+  const vtx=(cx,cy,r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];
   switch(pat){
    case 0:{const sp=0.16+0.16*inten+0.16*kick+A.screech*0.45;
      if(group===0)T.ang=Math.PI/2+Math.sin(ph*0.5)*0.42-fx*sp;else T.lit=0;break;}
@@ -571,6 +581,88 @@ function computeBeams(dt,now){ const pat=S.pattern,ph=A.vPhase,kick=A.kickPulse,
    case 31:{if(group===2)T.lit=0;const inner=gi>=5&&gi<=14;
      const sp=inner?0.16+0.1*kick:0.55-0.25*kick;
      if(group===0)T.ang=Math.PI/2-fx*sp;else{T.ang=-Math.PI/2+fx*sp;T.amp=0.6;}break;}
+
+   case 65:{ // GEO POLYGON: sides step 3->8 per beat, 4 rings + diagonals
+     const n=3+(A.beatIdx%6), rot=ph*0.25+kick*0.14-Math.PI/2;
+     const pulseR=1+0.10*kick+0.06*A.kick, radii=[0.86,0.68,0.50,0.32];
+     if(i<4*n){const ring=(i/n)|0,j=i%n,dir=ring%2?-1:1;
+       const r=radii[ring]*pulseR*(1+0.03*Math.sin(ph*2-ring*1.1));
+       const rr=rot*dir+ring*0.22;
+       seg(...vtx(0,0,r,rr+j*TAU/n),...vtx(0,0,r,rr+(j+1)*TAU/n));
+       T.col=ring%2?1:0;T.amp*=1-0.13*ring;
+       if(j===A.beatIdx%n)T.amp*=1+0.9*A.hatPulse;
+     }else if(i<5*n&&n>=4){const j=i-4*n,r=radii[0]*pulseR;
+       seg(...vtx(0,0,r,rot+j*TAU/n),...vtx(0,0,r,rot+(j+2)*TAU/n));
+       T.col=1;T.amp*=0.50+0.45*A.accent;
+     }else T.lit=0;
+     if(brk)T.amp*=0.35;break;}
+   case 66:{ // GEO STAR: {n/k} one-stroke drawing over a ghost
+     const vars=[[5,2],[8,3],[7,3],[9,4]],v=vars[((A.beatIdx/8)|0)%4];
+     const n=v[0],k=v[1],scales=[0.88,0.64,0.42];
+     const prog=(beatFloat%2)/2;
+     if(i<3*n){const copy=(i/n)|0,j=i%n,dir=copy%2?-1:1;
+       const rot=dir*(ph*0.25+kick*0.10)-Math.PI/2+copy*0.35;
+       const r=scales[copy]*(1+0.09*kick);
+       let [x0,y0]=vtx(0,0,r,rot+j*TAU/n);
+       let [x1,y1]=vtx(0,0,r,rot+((j+k)%n)*TAU/n);
+       const cp=(prog+copy*0.34)%1,f=clamp(cp*n-j,0,1);
+       if(f<=0)T.amp*=0.13;
+       else{x1=x0+(x1-x0)*f;y1=y0+(y1-y0)*f;
+         if(f<1)T.amp*=1.55+0.8*A.hatPulse;}
+       seg(x0,y0,x1,y1);T.col=copy===1?1:0;T.amp*=1-0.16*copy;
+     }else T.lit=0;
+     if(brk)T.amp*=0.35;break;}
+   case 67:{ // GEO CONCENTRIC: 6 counter-rotating nested polygons
+     const n=[6,8,5,6][barIdx%4];
+     if(i<6*n){const ring=(i/n)|0,j=i%n,dir=ring%2?-1:1;
+       const r=(0.88-0.14*ring)*(1+0.08*kick*(0.4+0.12*ring)
+         +0.025*Math.sin(ph*2-ring*0.9));
+       const rot=dir*ph*0.25*(1+0.22*ring)+ring*0.20-Math.PI/2;
+       seg(...vtx(0,0,r,rot+j*TAU/n),...vtx(0,0,r,rot+(j+1)*TAU/n));
+       T.col=ring%2?1:0;T.amp*=0.72+0.10*ring;
+       if(ring===5)T.amp*=1+0.7*A.accent;
+     }else T.lit=0;
+     if(brk&&i%3)T.amp*=0.18;break;}
+   case 68:{ // GEO HONEYCOMB: 7 hex cells, outward ripple
+     const cell=(i/6)|0,j=i%6;
+     if(cell<7){const cellR=0.30*(1+0.07*kick+0.03*Math.sin(ph));
+       let cx=0,cy=0,dist=0;
+       if(cell>0){const ca=(cell-1)*Math.PI/3;
+         dist=1.732*cellR*1.07;cx=dist*Math.cos(ca);cy=dist*Math.sin(ca);}
+       const ripple=Math.sin(ph*2-dist*5);
+       const r=cellR*(1+0.13*ripple),rot=ph*0.125+Math.PI/2;
+       const cr=Math.cos(rot-Math.PI/2),sr=Math.sin(rot-Math.PI/2);
+       const rcx=cx*cr-cy*sr,rcy=cx*sr+cy*cr;
+       seg(...vtx(rcx,rcy,r,rot+j*Math.PI/3),
+           ...vtx(rcx,rcy,r,rot+(j+1)*Math.PI/3));
+       T.col=cell===0?1:cell%2;
+       T.amp*=0.62+0.65*Math.max(0,ripple)
+         +(cell>0?0.55*A.hatPulse*Math.max(0,ripple):0.35*kick);
+     }else T.lit=0;
+     if(brk&&i%3)T.amp*=0.18;break;}
+   case 69:{ // GEO TORUS KNOT: (2,3) knot, flowing 48-segment polyline
+     const knot=t=>{const rr=(2+Math.cos(3*t))/3*0.90*(1+0.07*kick);
+       const rot=ph*0.25,px=rr*Math.cos(2*t),py=rr*Math.sin(2*t);
+       return[px*Math.cos(rot)-py*Math.sin(rot),
+              px*Math.sin(rot)+py*Math.cos(rot),Math.sin(3*t)];};
+     const t0=i*TAU/NBEAM+ph*0.5,t1=(i+1)*TAU/NBEAM+ph*0.5;
+     const a=knot(t0),b=knot(t1);seg(a[0],a[1],b[0],b[1]);
+     const depth=0.5+0.5*a[2];
+     T.wMul=0.65+0.75*depth;
+     T.col=(((i/6)|0)+A.beatIdx)%3===0?1:0;
+     T.amp*=0.55+0.75*depth+0.45*A.hatPulse*depth;
+     if(brk&&i%3)T.amp*=0.18;break;}
+   case 70:{ // GEO LISSAJOUS: ratio steps per bar, delta morphs
+     const ratios=[[3,2],[3,4],[5,4],[5,3],[4,3],[5,2]];
+     const fa=ratios[barIdx%6][0],fb=ratios[barIdx%6][1];
+     const delta=ph*0.75,sc=1+0.07*kick+0.04*A.kick;
+     const lis=t=>[0.98*sc*Math.sin(fa*t+delta),0.84*sc*Math.sin(fb*t)];
+     seg(...lis(i*TAU/NBEAM),...lis((i+1)*TAU/NBEAM));
+     const frac=i/NBEAM,head=(beatFloat/2)%1;
+     let dh=Math.abs(frac-head);dh=Math.min(dh,1-dh);
+     T.amp*=0.80+1.15*Math.exp(-dh*dh/0.004)*(0.6+0.7*A.hatPulse);
+     T.col=(((i/8)|0)+A.beatIdx)%3===0?1:0;
+     if(brk&&i%3)T.amp*=0.18;break;}
    default:{ // 32-64 parametric drop variants (family-driven)
      const v=pat-32, fam=FAMILY[pat];
      const dirSign=v%2?1:-1, stride=1+(v%3);
@@ -621,21 +713,21 @@ function computeBeams(dt,now){ const pat=S.pattern,ph=A.vPhase,kick=A.kickPulse,
   }
   // density thinning: keep litFrac of beams, deterministic hash
   const hash=((i*2654435761)>>>0)/4294967296;
-  if(hash>litFrac*1.6)T.lit*=0.12;
+  if(pat<65&&hash>litFrac*1.6)T.lit*=0.12; // geo segments stay whole
   const baseAmp=(brk?0.55:drop?1.55:A.section==='BUILD'?0.55+0.7*inten:1.05);
   // kick drives beam punch, snare/lead accent adds a secondary hit
   const target=T.lit*T.amp*baseAmp*reserve*(0.45+0.85*A.loud)
     *(0.55+0.80*A.kickPulse+0.35*A.kick+0.38*A.accent)
     *S.bright*0.155*gateF();
-  const st=beamState[i], k=1-Math.exp(-dt*14);
+  const st=beamState[i], k=1-Math.exp(-dt*(pat>=65?42:14)); // geo vertices must stay joined
   st.ox=lerp(st.ox,T.ox,k);st.oy=lerp(st.oy,T.oy,k);
   let da=T.ang-st.ang; while(da>Math.PI)da-=TAU;while(da<-Math.PI)da+=TAU;
   st.ang+=da*k; st.len=lerp(st.len,T.len,k);
   st.inten=lerp(st.inten,target,1-Math.exp(-dt*(target>st.inten?22:9)));
   bOrigin[i*2]=st.ox;bOrigin[i*2+1]=st.oy;bAngle[i]=st.ang;bLen[i]=st.len;
-  bWidth[i]=(0.07+0.03*kick+0.014*A.accent)*(drop?1.35:brk?0.72:1)*(0.75+0.55*A.loud);
-  bColor[i]=hash<0.70?0:hash<0.95?1:2;
-  bInten[i]=st.inten;
+  bWidth[i]=(0.07+0.03*kick+0.014*A.accent)*(drop?1.35:brk?0.72:1)*(0.75+0.55*A.loud)*(pat>=65?0.56*(T.wMul||1):1);
+  bColor[i]=T.col!==undefined?T.col:(hash<0.70?0:hash<0.95?1:2);
+  bInten[i]=st.inten; bSeg[i]=pat>=65?1:0;
  }
  Object.values(bAttrs).forEach(a=>a.needsUpdate=true);
  beams.material.uniforms.uDom.value.set(...pal.dom);beams.material.uniforms.uAcc.value.set(...pal.acc);

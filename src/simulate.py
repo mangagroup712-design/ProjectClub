@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v21 numeric verification: 65-pattern diversity, beat-cadence switching,
+"""v22 numeric verification: 71-pattern diversity, beat-cadence switching,
  loudness dynamics, radial restriction,
 beat-hit timing. Tables are parsed from main.cpp so the simulation
 cannot drift from the shipped selection logic."""
@@ -408,7 +408,7 @@ def main():
     assert 'DXGI_FORMAT_R16G16B16A16_FLOAT' in SRC
     assert 'D3D11_BLEND_ONE' in SRC and 'PSBright' in SRC and 'PSTAA' in SRC
     hw0 = grab(r'float hw0 = bm\.width \* ([\d.]+)f')
-    hw1 = grab(r'hw1 = bm\.width \* ([\d.]+)f')
+    hw1 = grab(r'hw1 = geoSeg \? hw0 : bm\.width \* ([\d.]+)f')
     print(f'beam taper: root half-width x{hw0} -> tip x{hw1} '
           f'(tip/root {hw1/hw0:.2f}, was 1.90 widening)')
     assert hw1 / hw0 < 0.35
